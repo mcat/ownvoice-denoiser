@@ -1,0 +1,31 @@
+ownvoice-denoiser
+=================
+
+This repository redistributes a re-traced ONNX export of DeepFilterNet3.
+
+DeepFilterNet
+-------------
+Copyright (c) 2021 Hendrik Schröter
+Dual-licensed under Apache License 2.0 OR MIT.
+Source: https://github.com/Rikorose/DeepFilterNet
+
+The ONNX graph in this repository (`denoiser_model.onnx`) was produced by
+running `torchDF/model_onnx_export.py` from the grazder/DeepFilterNet fork
+against upstream DeepFilterNet3 weights (`DeepFilterNet3/checkpoints/model_120.ckpt.best`).
+
+Export-script provenance
+------------------------
+grazder/DeepFilterNet fork (Apache-2.0 OR MIT, inherited from upstream)
+Commit: 408414f2bdb9ed772580558d1c3ec26c5dc002d7  (2024-05-23)
+Path:   torchDF/model_onnx_export.py
+Source: https://github.com/grazder/DeepFilterNet
+
+Re-trace flags
+--------------
+python torchDF/model_onnx_export.py --minimal \
+    --output-path denoiser_model.onnx
+
+Artifact identity
+-----------------
+SHA-256: 14b2627f24df36c9b68c1325ce3878f35d7a460fb85c6807f8e412112fefb511
+Size:    12,401,175 bytes
